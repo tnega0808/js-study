@@ -1,0 +1,21 @@
+
+<!-- Напишите код, как получить…
+ элемент <div>?
+ <ul>?
+ второй <li> (с именем Пит)? -->
+
+
+<html>
+<body>
+  <div>Пользователи:</div>
+  <ul>
+    <li>Джон</li>
+    <li>Пит</li>
+  </ul>
+  <script>
+    console.log("div element: ",document.body.firstElementChild);
+    console.log("ul element: ",document.body.firstElementChild.nextElementSibling);
+    console.log("second li element: ",document.body.firstElementChild.nextElementSibling.lastElementChild);
+  </script>
+</body>
+</html>
