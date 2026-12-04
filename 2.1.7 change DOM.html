@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <style>
+        .alert {
+            padding: 15px;
+            border: 1px solid #d6e9c6;
+            border-radius: 4px;
+            color: #3c763d;
+            background-color: #dff0d8;
+        }
+    </style>
+    <div id="first">Первый</div>
+    <div id="second">Второй</div>
+    <ul id="ul"></ul>
+    <script>
+        let div = document.createElement('div');
+        div.className = "alert";
+        div.innerHTML = "<strong>Всем привет!</strong> Вы прочитали важное сообщение.";
+        document.body.append(div);
+        setTimeout(() => div.remove(), 1000);
+        second.after(first);
+        let div2 = div.cloneNode(true);
+        div2.querySelector("strong").innerHTML = "всем пока!";
+        div.after(div2);
+        function getListContent() {
+            // let fragment=new DocumentFragment();
+            let fragment = [];
+            for (let i = 1; i <= 3; i++) {
+                let li = document.createElement("li");
+                li.append(i);
+                fragment.push(li);
+            }
+            return fragment
+        }
+        ul.append(...getListContent());
+    </script>
+    <ol id="elem">
+        <li>Привет</li>
+        <li>Мир</li>
+    </ol>
+    <script>
+        let elem=document.querySelector("#elem");
+        function clear(elem) { 
+            elem.innerHTML="";
+         }
+
+        setTimeout(()=>clear(elem),1000);
+    </script>
+    <ul id="list"></ul>
+    <script>
+        const list=document.querySelector("#list");
+        let text=prompt("insert","");
+        while(text){
+            console.log(text);
+            const li=document.createElement("li");
+            li.append(text);
+            list.append(li);
+            text=prompt("insert","");
+        }
+        
+    </script>
+</body>
+
+</html>
