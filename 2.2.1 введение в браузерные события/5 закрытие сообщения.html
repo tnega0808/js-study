@@ -32,14 +32,14 @@
     <div>
         <div class="pane">
             <h3>Лошадь</h3>
-            <button class="remove-button">[ x ]</button>
+            <button class="remove-button" type="button">[ x ]</button>
 
             <p>Домашняя лошадь — животное семейства непарнокопытных, одомашненный и единственный сохранившийся подвид
                 дикой лошади, вымершей в дикой природе, за исключением небольшой популяции лошади Пржевальского.</p>
         </div>
         <div class="pane">
             <h3>Осёл</h3>
-            <button class="remove-button">[ x ]</button>
+            <button class="remove-button" type="button">[ x ]</button>
 
             <p>Домашний осёл (лат. Equus asinus asinus), или ишак, — одомашненный подвид дикого осла (Equus asinus),
                 сыгравший важную историческую роль в развитии хозяйства и культуры человека и по-прежнему широко в
@@ -47,7 +47,7 @@
         </div>
         <div class="pane">
             <h3>Кошка</h3>
-            <button class="remove-button">[ x ]</button>
+            <button class="remove-button" type="button">[ x ]</button>
 
             <p>Кошка, или домашняя кошка (лат. Felis silvestris catus), — домашнее животное, одно из наиболее
                 популярных(наряду с собакой) «животных-компаньонов». Являясь одиночным охотником на грызунов и других
@@ -58,8 +58,9 @@
     <script>
         const buttons = document.querySelectorAll(".remove-button");
         function remover(e) {
-            console.dir(e);
-            e.srcElement.parentElement.classList.add("hidden");
+            // e.currentTarget.closest(".pane").classList.add("hidden");
+            this.closest(".pane")?.classList.add("hidden");
+
         }
         buttons.forEach(button => button.addEventListener("click", remover));
         console.log(buttons);
