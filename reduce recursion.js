@@ -1,4 +1,4 @@
-"strict mode"
+"use strict"
 //1
 const cart = [
   { title: 'Book', price: 500, qty: 2 },

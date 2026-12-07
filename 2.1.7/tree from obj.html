@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <script>
+        let data = {
+            "Рыбы": {
+                "форель": {},
+                "лосось": {}
+            },
+
+            "Деревья": {
+                "Огромные": {
+                    "секвойя": {},
+                    "дуб": {}
+                },
+                "Цветковые": {
+                    "яблоня": {},
+                    "магнолия": {}
+                }
+            }
+        };
+        let container = document.createElement('div');
+        container.innerText="hh";
+        document.body.append(container);
+
+
+        function createTree(container,data){
+            for (let key in data){
+                console.div(data)
+                if (data.key){
+                    console.log("child exsist",data[key])
+                }
+            }
+            // console.log(data);
+        }
+        createTree(container, data);
+        
+
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE HTML>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <style>
+        #field {
+            width: 250px;
+            height: 200px;
+            border: 10px solid black;
+            background-color: #00FF00;
+            overflow: hidden;
+            position: relative;
+        }
+
+        #ball {
+            z-index: 10;
+            position: absolute;
+        }
+    </style>
+</head>
+
+<body style="height:2000px">
+
+    Нажмите на поле для перемещения мяча.
+    <br> Мяч не должен выходить за границы поля.
+
+
+    <div id="field">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQXKzT0jAPVyh8lF9BWMCKK33MV1NJduxfjOxoNB3UszLVytQc0I2sti8Os&s=10" id="ball" width="40">
+    </div>
+    <script>
+        const ball = document.querySelector("#ball");
+        const field = document.querySelector("#field");
+        
+        function moveBall(e) {
+        let diffX=0;
+        let diffY=0;
+        let fieldRight = field.offsetLeft + field.offsetWidth - field.clientLeft;
+        let fieldLeft = field.offsetLeft + field.clientLeft;
+        let fieldTop = field.offsetTop + field.clientTop;
+        let fieldBottom = field.offsetTop + field.offsetHeight - field.clientTop;
+        // console.log(fieldRight, fieldLeft,fieldTop ,fieldBottom);
+            if (e.clientX < fieldLeft + ball.width / 2) {
+                diffX = fieldLeft - ball.x;
+            } else if (e.clientX > fieldRight - ball.width / 2) {
+                diffX = fieldRight - ball.width - ball.x;
+            } else {
+                diffX = e.clientX - ball.x - ball.width / 2;
+
+            }
+            if (e.clientY < fieldTop + ball.height / 2) {
+                diffY = fieldTop - ball.y;
+            } else if (e.clientY > fieldBottom - ball.height / 2) {
+                diffY = fieldBottom - ball.y - ball.height;
+            } else {
+                diffY = e.clientY - ball.y - ball.height / 2;
+            }
+            ball.style.transform = `translateX(${diffX}px) translateY(${diffY}px)`;
+        }
+        field.addEventListener("click", moveBall);
+    </script>
+
+</body>
+
+</html>
