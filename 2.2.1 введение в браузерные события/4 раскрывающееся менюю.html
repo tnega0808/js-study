@@ -1,0 +1,46 @@
+<!DOCTYPE HTML>
+<html>
+
+<head>
+    <meta charset="utf-8">
+</head>
+
+<body>
+    <style>
+        #list.hidden {
+            display: none;
+        }
+
+        .hidden#button::before {
+            content: '▶ ';
+            font-size: 80%;
+            color: green;
+        }
+
+        #button::before {
+            content: '▼ ';
+            font-size: 80%;
+            color: green;
+        }
+    </style>
+    <div>
+        <span id="button" class="hidden">Сладости (нажми меня)!</span>
+        <ul id="list" class="hidden">
+            <li>Пирожное</li>
+            <li>Пончик</li>
+            <li>Мёд</li>
+        </ul>
+    </div>
+    <script>
+        const button = document.querySelector("#button");
+        const ul = document.querySelector("#list");
+        function clickHandler() {
+            this.classList.toggle("hidden");
+            ul.classList.toggle("hidden");
+        }
+        button.addEventListener("click", clickHandler);
+    </script>
+
+</body>
+
+</html>
