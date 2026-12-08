@@ -28,22 +28,40 @@
             }
         };
         let container = document.createElement('div');
-        container.innerText="hh";
+        container.innerText = "";
         document.body.append(container);
         console.dir(data)
 
-        function createTree(container,data){
-            container.append()
-            for (let key in data){
-                console.dir(data)
-                if (data.key){
-                    console.log("child exsist",data[key])
+        function createTree(container, data) {
+            container.append(createTreeDom(data));
+        }
+        // рекурсивная функция
+        function createTreeDom(obj) {
+            // если нет дочерних эл-ов возвращ гndefined
+            if (!Object.keys(obj).length) return
+
+            // если дочерние элементы существуют
+            // создаем список ul
+            let ul = document.createElement("ul");
+            // lля кажлого дочернего элемента делаем следующее:
+            for (let key in obj) {
+                // создаем подпункт
+                let li = document.createElement("li");
+                // присваиваем подпункту свойство объекта
+                li.innerHTML = key;
+                // создаем дерево из лежащих в свойсте объекта штук
+                let childUl = createTreeDom(obj[key]);
+                // если дерево внуьренних элементов не пустое, добавляем его в пункт li
+                if (childUl) {
+                    li.append(childUl);
                 }
+                // добавляем пункты в список
+                ul.append(li);
             }
-            // console.log(data);
+            return ul;
         }
         createTree(container, data);
-        
+
 
     </script>
 </body>
