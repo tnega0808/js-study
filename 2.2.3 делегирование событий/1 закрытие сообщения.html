@@ -1,0 +1,72 @@
+<!DOCTYPE HTML>
+<html>
+
+<head>
+    <link rel="stylesheet" type="text/css" href="messages.css">
+    <meta charset="utf-8">
+</head>
+
+<body>
+    <style>
+        .pane {
+            background-color: greenyellow;
+            border-top: 2px green solid;
+            position: relative;
+        }
+
+        .remove-button {
+            color: tomato;
+            font-size: 16px;
+            position: absolute;
+            top: 8px;
+            right: 8px;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+
+
+
+    <div class="messages">
+        <div class="pane">
+            <h3>Лошадь</h3>
+            <button class="remove-button" type="button">[ x ]</button>
+
+            <p>Домашняя лошадь — животное семейства непарнокопытных, одомашненный и единственный сохранившийся подвид
+                дикой лошади, вымершей в дикой природе, за исключением небольшой популяции лошади Пржевальского.</p>
+        </div>
+        <div class="pane">
+            <h3>Осёл</h3>
+            <button class="remove-button" type="button">[ x ]</button>
+
+            <p>Домашний осёл (лат. Equus asinus asinus), или ишак, — одомашненный подвид дикого осла (Equus asinus),
+                сыгравший важную историческую роль в развитии хозяйства и культуры человека и по-прежнему широко в
+                хозяйстве многих развивающихся стран.</p>
+        </div>
+        <div class="pane">
+            <h3>Кошка</h3>
+            <button class="remove-button" type="button">[ x ]</button>
+
+            <p>Кошка, или домашняя кошка (лат. Felis silvestris catus), — домашнее животное, одно из наиболее
+                популярных(наряду с собакой) «животных-компаньонов». Являясь одиночным охотником на грызунов и других
+                мелких животных, кошка — социальное животное, использующее для общения широкий диапазон звуковых
+                сигналов.</p>
+        </div>
+    </div>
+    <script>
+        const messages=document.querySelector(".messages");
+        messages.addEventListener("click",remover);
+        function remover(e) {
+            // e.currentTarget.closest(".pane").classList.add("hidden");
+            if (e.target.classList.contains("remove-button")){
+                e.target.closest(".pane")?.classList.add("hidden");
+            }
+        }
+
+    </script>
+
+</body>
+
+</html>
