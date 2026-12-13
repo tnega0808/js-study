@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <!-- <link rel="stylesheet" href="style.css"> -->
+    <style>
+        body {
+            align-items: center;
+            justify-content: center;
+            display: flex;
+        }
+
+        .slider {
+            background-color: gainsboro;
+            margin: 5px;
+            padding: 0;
+            border: rgb(199, 199, 199) 2px solid;
+            width: 175px;
+            height: 16px;
+            border-radius: 7px;
+            position: relative;
+        }
+
+        .thumb {
+            background-color: rgba(173, 216, 230, 0.5);
+            margin: 0;
+            padding: 0;
+            border: rgb(145, 182, 194) 2px solid;
+            width: 12px;
+            height: 24px;
+            border-radius: 7px;
+            position: absolute;
+            left: 0px;
+            top: -6px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="slider" class="slider">
+        <div class="thumb"></div>
+    </div>
+
+    <script>
+        const thumb = document.querySelector(".thumb");
+        const slider = document.querySelector("#slider");
+
+        thumb.addEventListener("pointerdown", pointerDownHandler);
+        function pointerDownHandler(e) {
+            // захват указателя
+            thumb.setPointerCapture(e.pointerID);
+
+
+            // где конкретно схватились pointerom, относ. этого места будет двигаться ползунок
+            let shiftX = e.clientX - thumb.getBoundingClientRect().left;
+            function moveAt(clientX) {
+                // границы прямоугольника в который вписан слайдер
+                // ОТНОСИТЕЛЬНО ОКНА!!!
+                const sliderRect = slider.getBoundingClientRect();
+                // куда подвинулась левая граница ползунка пока двигалась мышшш
+                let newLeft = clientX - shiftX;
+                // граница левого края слайдера (отступ от края страницы+ширина границы)
+                let leftEdge = sliderRect.left + slider.clientLeft;
+                // граница правого края для левой границы ползунка
+                // (лев.край+ширина слайдера-ширина ползунка)
+                let rightEdge = leftEdge + slider.clientWidth - thumb.offsetWidth;
+                // координата левого края ползунка относительно страницы!
+                let clampedLeft = Math.max(leftEdge, Math.min(newLeft, rightEdge));
+                // коорлината левого края ползунка относительно слайдера
+                thumb.style.left = (clampedLeft - sliderRect.left - slider.clientLeft) + "px";
+
+            }
+            function onPointerMove(e) {
+                moveAt(e.clientX);
+            }
+            thumb.addEventListener("pointermove", onPointerMove);
+            thumb.addEventListener("pointerup", pointerUpHandler);
+            function pointerUpHandler() {
+                thumb.removeEventListener("pointermove", onPointerMove);
+                thumb.removeEventListener("pointerup", pointerUpHandler);
+            }
+            thumb.ondragstart = function () {
+                return false;
+            };
+        }
+    </script>
+
+</body>
+
+</html>
