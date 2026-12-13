@@ -54,15 +54,23 @@
             textarea.innerHTML = div.innerHTML;
             textarea.className = "edit";
             div.replaceWith(textarea);
+            textarea.focus();
             textarea.addEventListener("blur", textareaBlur);
-            textarea.addEventListener("keydown", textareaBlurEnter);
+            textarea.addEventListener("keydown", textareaEnter);
             function textareaBlur() {
                 div.innerHTML = textarea.value;
-                textarea.replaceWith(div);
+                this.replaceWith(div);
             }
-            function textareaBlurEnter(e) {
+            function textareaEnter(e) {
+
                 if (e.key === "Enter") {
-                    textarea.blur();
+                    if (e.shiftKey) {
+
+                    } else {
+                        e.preventDefault();
+                        this.blur();
+                    }
+
                 }
             }
         }
