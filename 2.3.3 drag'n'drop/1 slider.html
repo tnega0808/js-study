@@ -5,11 +5,12 @@
     <meta charset="utf-8">
     <!-- <link rel="stylesheet" href="style.css"> -->
     <style>
-        /* body{
+        body {
             align-items: center;
             justify-content: center;
             display: flex;
-        } */
+        }
+
         .slider {
             background-color: gainsboro;
             margin: 5px;
@@ -18,18 +19,18 @@
             width: 175px;
             height: 16px;
             border-radius: 7px;
-            /* position: relative; */
+            position: relative;
         }
 
         .thumb {
-            background-color: lightblue;
+            background-color: rgba(173, 216, 230, 0.5);
             margin: 0;
             padding: 0;
             border: rgb(145, 182, 194) 2px solid;
             width: 12px;
             height: 24px;
             border-radius: 7px;
-            position: relative;
+            position: absolute;
             left: 0px;
             top: -6px;
             cursor: pointer;
@@ -48,40 +49,27 @@
         const slider = document.querySelector("#slider");
 
         thumb.addEventListener("mousedown", mouseDownHandler);
-        // thumb.addEventListener("mouseup", mouseUpHandler);
         function mouseDownHandler(e) {
-            // console.log("clientX", e.clientX);
-            // console.log("thumb left", thumb.getBoundingClientRect().left);
-            // console.log("pageX", e.pageX)
-            const rect = slider.getBoundingClientRect();
 
+
+            // где конкретно схватились мышкой, относ. этого места будет двигаться ползунок
             let shiftX = e.clientX - thumb.getBoundingClientRect().left;
-            // let shiftX = e.clientX;
-            console.log("shift", shiftX);
-            // let shiftY = e.clientY - thumb.getBoundingClientRect().top;
-            thumb.style.position = "absolute";
-            document.body.append(thumb);
-            thumb.style.zIndex = 1000;
-            moveAt(e.pageX);
-            console.log(thumb.style.left);
-            function moveAt(pageX) {
-                let where = pageX - shiftX;
-                const rect = slider.getBoundingClientRect();
-                if (where <= rect.left) {
-                    thumb.style.left = rect.left + "px";
-                } else if (where >= rect.right) {
-
-                    thumb.style.left = rect.width + "px";
-                    // thumb.style.left="";
-                    // thumb.style.right = rect.right+ "px";
-                } else {
-                    thumb.style.left = where + "px";
-                }
-
-                // thumb.style.left = pageX - shiftX + "px";
-
-                // console.log("MOVED TO", thumb.style.left)
-
+            moveAt(e.clientX);
+            function moveAt(clientX) {
+                // границы прямоугольника в который вписан слайдер
+                // ОТНОСИТЕЛЬНО ОКНА!!!
+                const sliderRect = slider.getBoundingClientRect();
+                // куда подвинулась левая граница ползунка пока двигалась мышшш
+                let newLeft = clientX - shiftX;
+                // граница левого края слайдера (отступ от края страницы+ширина границы)
+                let leftEdge = sliderRect.left + slider.clientLeft;
+                // граница правого края для левой границы ползунка
+                // (лев.край+ширина слайдера-ширина ползунка)
+                let rightEdge = leftEdge + slider.clientWidth - thumb.offsetWidth;
+                // координата левого края ползунка относительно страницы!
+                let clampedLeft = Math.max(leftEdge, Math.min(newLeft, rightEdge));
+                // коорлината левого края ползунка относительно слайдера
+                thumb.style.left = (clampedLeft - sliderRect.left - slider.clientLeft) + "px";
 
             }
             function onMousrMove(e) {
@@ -90,13 +78,12 @@
             document.addEventListener("mousemove", onMousrMove);
             document.addEventListener("mouseup", mouseUpHandler);
             function mouseUpHandler() {
-                // console.log("delete event ");
                 document.removeEventListener("mousemove", onMousrMove);
-                thumb.removeEventListener("mouseup", mouseUpHandler);
+                document.removeEventListener("mouseup", mouseUpHandler);
             }
-            // thumb.ondragstart = function () {
-            //     return false;
-            // };
+            thumb.ondragstart = function () {
+                return false;
+            };
         }
     </script>
 
