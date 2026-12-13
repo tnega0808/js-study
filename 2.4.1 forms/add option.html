@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>add sopions</title>
+</head>
+
+<body>
+    <select id="genres">
+        <option value="rock">Рок</option>
+        <option value="blues" selected>Блюз</option>
+    </select>
+    <div class="selected"></div>
+    <script>
+        const genres = document.querySelector("#genres");
+        const selected = document.querySelector(".selected");
+        const option = new Option("Классика", "classic", true, true);
+        genres.append(option);
+        genres.addEventListener("change", handler);
+        function handler() {
+            for (let option of genres.options) {
+                if (option.selected) {
+                    selected.innerText = "Selected: " + option.text;
+                }
+            }
+        }
+
+    </script>
+
+</body>
+
+</html>
