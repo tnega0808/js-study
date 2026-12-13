@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>simultaneous keydown</title>
+</head>
+
+<body>
+    <script>
+        let pressed = [];
+        function runOnKeys(func, ...codes) {
+            for (let code of codes) {
+                console.log("code", code);
+                if (!pressed.includes(code)) {
+                    console.log("code not in pressed")
+                    return
+                }
+            }
+            console.log("pressed!!!")
+            pressed = [];
+            func();
+
+        }
+
+        document.body.addEventListener("keydown", keyDownHandler);
+        document.body.addEventListener("keyup", keyUpHandler);
+
+        function keyUpHandler(e) {
+            // pressed.splice([pressed.indexOf(e.code)], 1);
+            pressed = [];
+            console.log(pressed);
+        }
+
+        function keyDownHandler(e) {
+            pressed.push(e.code);
+            console.log(pressed);
+            runOnKeys(
+                () => alert("Привет!"),
+                "KeyL", "KeyW", "KeyT", "KeyU"
+            );
+        }
+    </script>
+
+</body>
+
+</html>

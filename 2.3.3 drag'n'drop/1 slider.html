@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <!-- <link rel="stylesheet" href="style.css"> -->
+    <style>
+        /* body{
+            align-items: center;
+            justify-content: center;
+            display: flex;
+        } */
+        .slider {
+            background-color: gainsboro;
+            margin: 5px;
+            padding: 0;
+            border: rgb(199, 199, 199) 2px solid;
+            width: 175px;
+            height: 16px;
+            border-radius: 7px;
+            /* position: relative; */
+        }
+
+        .thumb {
+            background-color: lightblue;
+            margin: 0;
+            padding: 0;
+            border: rgb(145, 182, 194) 2px solid;
+            width: 12px;
+            height: 24px;
+            border-radius: 7px;
+            position: relative;
+            left: 0px;
+            top: -6px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="slider" class="slider">
+        <div class="thumb"></div>
+    </div>
+
+    <script>
+        const thumb = document.querySelector(".thumb");
+        const slider = document.querySelector("#slider");
+
+        thumb.addEventListener("mousedown", mouseDownHandler);
+        // thumb.addEventListener("mouseup", mouseUpHandler);
+        function mouseDownHandler(e) {
+            // console.log("clientX", e.clientX);
+            // console.log("thumb left", thumb.getBoundingClientRect().left);
+            // console.log("pageX", e.pageX)
+            const rect = slider.getBoundingClientRect();
+
+            let shiftX = e.clientX - thumb.getBoundingClientRect().left;
+            // let shiftX = e.clientX;
+            console.log("shift", shiftX);
+            // let shiftY = e.clientY - thumb.getBoundingClientRect().top;
+            thumb.style.position = "absolute";
+            document.body.append(thumb);
+            thumb.style.zIndex = 1000;
+            moveAt(e.pageX);
+            console.log(thumb.style.left);
+            function moveAt(pageX) {
+                let where = pageX - shiftX;
+                const rect = slider.getBoundingClientRect();
+                if (where <= rect.left) {
+                    thumb.style.left = rect.left + "px";
+                } else if (where >= rect.right) {
+
+                    thumb.style.left = rect.width + "px";
+                    // thumb.style.left="";
+                    // thumb.style.right = rect.right+ "px";
+                } else {
+                    thumb.style.left = where + "px";
+                }
+
+                // thumb.style.left = pageX - shiftX + "px";
+
+                // console.log("MOVED TO", thumb.style.left)
+
+
+            }
+            function onMousrMove(e) {
+                moveAt(e.pageX);
+            }
+            document.addEventListener("mousemove", onMousrMove);
+            document.addEventListener("mouseup", mouseUpHandler);
+            function mouseUpHandler() {
+                // console.log("delete event ");
+                document.removeEventListener("mousemove", onMousrMove);
+                thumb.removeEventListener("mouseup", mouseUpHandler);
+            }
+            // thumb.ondragstart = function () {
+            //     return false;
+            // };
+        }
+    </script>
+
+</body>
+
+</html>
