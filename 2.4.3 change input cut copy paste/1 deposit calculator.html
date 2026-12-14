@@ -77,25 +77,7 @@
         </td>
     </table>
 
-    <script>
 
-        let form = document.forms.calculator;
-        const after = document.querySelector("#height-after");
-        const moneyBefore = document.querySelector("#money-before");
-        const moneyAfter = document.querySelector("#money-after");
-
-
-        form.addEventListener("input", changeForm);
-        function changeForm(e) {
-            let money=form.money.value;
-            let persent=form.interest.value/100;
-            let years=form.months.value/12;
-            let result=Math.round(money*(1+persent)**years);
-            moneyBefore.innerText=money;
-            moneyAfter.innerText=result;
-            after.style.height=(100*result/money)+"px";
-        }
-    </script>
 
 
 </body>
