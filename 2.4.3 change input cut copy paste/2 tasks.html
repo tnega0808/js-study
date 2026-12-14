@@ -5,6 +5,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Task list</title>
+    <style>
+        .done {
+            text-decoration: line-through;
+            opacity: 0.6;
+        }
+    </style>
 </head>
 
 <body>
@@ -13,8 +19,8 @@
     </ul>
     <form id="taskinput">
         <label for="task">Добавить задачу:</label>
-        <input type="input" name="task" placeholder="введите задачу">
-        <input type="submit" name="submit">
+        <input type="text" id="task" name="task" placeholder="введите задачу">
+        <button type="submit">Добавить</button>
     </form>
     <script>
         /*
@@ -29,22 +35,23 @@
         form.addEventListener("submit", submition);
         function submition(e) {
             e.preventDefault();
+            const text = form.task.value.trim();
+            if (!text) return;
+
             const checkbox = document.createElement("input");
             checkbox.type = "checkbox";
+
             const li = document.createElement("li");
-            li.innerText = form.task.value;
+            li.textContent = form.task.value;
             li.prepend(checkbox);
             tasklist.append(li);
             form.reset();
         }
         tasklist.addEventListener("change", checkedTask);
         function checkedTask(e) {
-            const text = e.target.closest("li");
-            if (e.target.checked) {
-                text.style.textDecoration = "line-through";
-            } else {
-                text.style.textDecoration = "";
-            }
+            const li = e.target.closest("li");
+            if (!li) return;
+            li.classList.toggle("done");
 
         }
 
