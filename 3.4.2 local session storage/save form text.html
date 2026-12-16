@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Save text</title>
+</head>
+
+<body>
+    <textarea style="width:200px; height: 60px;" id="area"></textarea>
+    <script>
+        const area = document.querySelector("#area");
+        area.addEventListener("input", saveText);
+        function saveText(e) {
+            sessionStorage.setItem("text", e.target.value);
+        }
+        area.value = sessionStorage.getItem("text");
+    </script>
+</body>
+
+</html>
